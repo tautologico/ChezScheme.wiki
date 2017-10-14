@@ -14,3 +14,5 @@ The outline of the `main` function is simple:
 * At the end, there is code to save a heap (though this seems to be disabled)
 * Finally, it calls `Sscheme_deinit`
 * And calls `exit` passing as status the return value from one of the three functions above
+
+All the `Sscheme` functions are defined in [[scheme.c]]. 
