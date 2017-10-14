@@ -47,7 +47,7 @@ Symbols have tag 3.
 ```
 
 Apparently the tag value 4 is not used. Note that since fixnums occupy 30 bits in 32-bit platforms (using the 
-highest bit reserved for a tag to store the value), an fixnum with odd value will have a "tag" equal to 4. So the 
+highest bit reserved for a tag to store the lowest bit of the value), a fixnum with odd value will have a "tag" equal to 4. So the 
 tag value 4 may be avoided because of this. 
 
 Procedures have tag 5.
