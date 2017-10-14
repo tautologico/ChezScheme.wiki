@@ -20,7 +20,7 @@
 * prim.c - Primitive operations
 * print.c - Object printing
 * [[scheme.h]] - Defines data representation constants and macros/functions. Platform dependent. 
-* scheme.c - Scheme system, boot files
+* [[scheme.c]] - Scheme system, boot files
 * schlib.c - Scheme system API functions? (make_string, make_vector, calling into scheme, etc)
 * schsig.c - Continuations (single & multishot), errors & exits, interrupts, other signals
 * segment.h - Memory segment related definitions
