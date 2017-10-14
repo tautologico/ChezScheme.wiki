@@ -11,7 +11,7 @@
 * intern.c - Symbol interning and hash tables
 * io.c - File paths, stat, directory listing
 * itest.c
-* main.c - The main Chez Scheme executable, initializes Scheme system, processes options, executes Scheme
+* [[main.c]] - The main Chez Scheme executable, initializes Scheme system, processes options, executes Scheme
 * new-io.c - Compressed files and other IO functions
 * number.c - Integers, bignums, floating point
 * ppc32.c
