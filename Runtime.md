@@ -1,10 +1,12 @@
 * alloc.c - Allocation functions, including object constructors
 * arm32le.c - Code specific to ARM32
 * expeditor.c
+* externs.h - Declarations (prototypes) for exported functions from most C files
 * fasl.c - Format for saving compiled code?
 * flushcache.c - Flushing of instruction cache?
 * foreign.c - FFI
 * gc.c
+* globals.h - Global variables, in two groups: those that don't and those that do need to be preserved in a saved heap
 * i3le.c - Seems to be shared between x86 and x86-64
 * intern.c - Symbol interning and hash tables
 * io.c - File paths, stat, directory listing
@@ -21,9 +23,13 @@
 * scheme.c - Scheme system, boot files
 * schlib.c - Scheme system API functions? (make_string, make_vector, calling into scheme, etc)
 * schsig.c - Continuations (single & multishot), errors & exits, interrupts, other signals
-* segment.c
-* statics.c
-* stats.c
+* segment.h - Memory segment related definitions
+* segment.c - Memory segments
+* sort.h - Macro to generate mergesort functions
+* statics.c - Apparently exists as a declaration point for stuff declared as `extern` elsewhere
+* stats.c - Mostly time and date functions
 * symbol.c
+* thread.h
 * thread.c
+* types.h - C types, size macros, memory stuff related to types
 * windows.c
