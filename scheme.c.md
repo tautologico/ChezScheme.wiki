@@ -28,3 +28,45 @@ Does many simple consistency checks, like verifying that the sizes of `ptr`,
 * Call `Scompact_heap` if boot files were loaded (`boot_count != 0`)
 * Call the Scheme function `$scheme_init` to complete the initialization on the Scheme side (using `boot_call`)
 
+## `main_init`
+
+* Get the current thread context `tc`
+* Sets the allocation pointers to null:
+```
+/* force thread inline allocation to go through find_room until ready */
+  AP(tc) = (ptr)0;
+  EAP(tc) = (ptr)0;
+  REAL_EAP(tc) = (ptr)0;
+```
+* Set up dummy CP so locking in read/write/Scall won't choke
+* If first booting (`S_boot_time`), clear `S_G.protect_next` 
+* Initialize subsystems:
+```
+S_segment_init();
+    S_alloc_init();
+    S_thread_init();
+    S_intern_init();
+    S_gc_init();
+    S_number_init();
+    S_schsig_init();
+    S_new_io_init();
+    S_print_init();
+    S_stats_init();
+    S_foreign_init();
+    S_prim_init();
+    S_prim5_init();
+    S_fasl_init();
+    S_machine_init();
+    S_flushcache_init(); /* must come after S_machine_init(); */
+#ifdef FEATURE_EXPEDITOR
+    S_expeditor_init();
+#endif /* FEATURE_EXPEDITOR */
+```
+* At this point, return if not `S_boot_time`
+* Else, initialize some parts of the thread context:
+  * `FXLENGTHBV`
+  * `FXFIRSTBITSETBV`
+  * `NULLIMMUTABLEVECTOR`, `NULLIMMUTABLEFXVECTOR`, `NULLIMMUTABLEBYTEVECTOR` & `NULLIMMUTABLESTRING`
+  * `PARAMETERS`, `VIRTREG` virtual registers
+  * variables related to `CODE` and `RPHEADER`
+* initialize Scheme variables `$active-threads` and `$heap-reserve-ratio`
