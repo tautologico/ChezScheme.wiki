@@ -19,7 +19,7 @@ Does many simple consistency checks, like verifying that the sizes of `ptr`,
 
 * Check that the current state is `BOOTING`
 * Then change the state to `RUNNING`
-* If no previous boot file has been specified (`boot_count == 0`), call `find_boot` to find a boot file with the same name as the executable name. Note that `find_boot` will increase `boot_count` if successful
+* If no previous boot file has been specified (`boot_count == 0`), call `find_boot` to find a boot file with the same name as the executable name + extension `.boot`. Note that `find_boot` will increase `boot_count` if successful
 * If there are boot files to load (`boot_count != 0`):
   * call `main_init` and `custom_init`
   * Initialize the thread context (there's a TC even if multiple threads disabled)
@@ -28,7 +28,7 @@ Does many simple consistency checks, like verifying that the sizes of `ptr`,
 * Call `Scompact_heap` if boot files were loaded (`boot_count != 0`)
 * Call the Scheme function `$scheme_init` to complete the initialization on the Scheme side (using `boot_call`)
 
-## `main_init`
+### `main_init`
 
 * Get the current thread context `tc`
 * Sets the allocation pointers to null:
@@ -70,3 +70,13 @@ S_segment_init();
   * `PARAMETERS`, `VIRTREG` virtual registers
   * variables related to `CODE` and `RPHEADER`
 * initialize Scheme variables `$active-threads` and `$heap-reserve-ratio`
+
+### `find_boot`
+
+* Try to find a bootfile with the specified name, or search one in `SCHEMEHEAPDIRS`
+* Open the bootfile as a compressed (zlib) file
+* Check magic number, version and machine type in the bootfile
+* Call `find_boot` recursively if the bootfile depends on another bootfile
+* Fill in the values of the `boot_desc` struct with file handle and path of the bootfile for current `boot_count`
+* Increments `boot_count`
+ 
