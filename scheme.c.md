@@ -93,6 +93,7 @@ S_segment_init();
     S_initframe(tc, 0);
     INITVECTIT(x, j) = boot_call(tc, y, 0);
 ```
+    
     * if the element is a pair, call `handle_visit_revisit`
   * if the next object is a pair, call `handle_visit_revisit`
 * `loadecho` controls if the objects are printed during the load process
