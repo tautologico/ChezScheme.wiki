@@ -12,7 +12,7 @@
 
 ### `idiot_checks`
 
-Does many simple consistency checks, like verifying that the sizes of `ptr`, 
+Does many simple consistency checks, like verifying that the sizes of `ptr`,
 `iptr` and `uptr` are all the same.
 
 ### `Sbuild_heap`
@@ -23,7 +23,7 @@ Does many simple consistency checks, like verifying that the sizes of `ptr`,
 * If there are boot files to load (`boot_count != 0`):
   * call `main_init` and `custom_init`
   * Initialize the thread context (there's a TC even if multiple threads disabled)
-  * Some stuff about traps/interrupts 
+  * Some stuff about traps/interrupts
   * load all the boot files calling `load` (the first one marked as `base`)
 * Call `Scompact_heap` if boot files were loaded (`boot_count != 0`)
 * Call the Scheme function `$scheme_init` to complete the initialization on the Scheme side (using `boot_call`)
@@ -39,7 +39,7 @@ Does many simple consistency checks, like verifying that the sizes of `ptr`,
   REAL_EAP(tc) = (ptr)0;
 ```
 * Set up dummy CP so locking in read/write/Scall won't choke
-* If first booting (`S_boot_time`), clear `S_G.protect_next` 
+* If first booting (`S_boot_time`), clear `S_G.protect_next`
 * Initialize subsystems:
 ```
 S_segment_init();
@@ -95,5 +95,21 @@ S_segment_init();
     S_initframe(tc, 0);
     INITVECTIT(x, j) = boot_call(tc, y, 0);
 ```
-    
+
 * `loadecho` controls if the objects are printed during the load process
+
+### `boot_call`
+
+* Set AC1 in the tc to the ptr to the procedure
+* Set CP in the tc to `Svoid` (there is no caller code object)
+* Set AC0 to the parameter `n` (number of arguments)
+* Call `S_call_help` (in [[schlib.c]])
+* Call `check_ap`
+* Depending on the value of AC1 on exit:  (AC1 holds the number of returned vals)
+  * if AC1 == 1, return the value of AC0 (return value of procedure)
+  * if AC1 == 0, return `Svoid`
+  * otherwise, return the value returned by `S_get_scheme_arg(tc, 0)`
+
+### `check_ap`
+
+Checks the alignment of the AP.
