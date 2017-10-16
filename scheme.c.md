@@ -24,7 +24,7 @@ Does many simple consistency checks, like verifying that the sizes of `ptr`,
   * call `main_init` and `custom_init`
   * Initialize the thread context (there's a TC even if multiple threads disabled)
   * Some stuff about traps/interrupts 
-  * load all the boot files calling `load`
+  * load all the boot files calling `load` (the first one marked as `base`)
 * Call `Scompact_heap` if boot files were loaded (`boot_count != 0`)
 * Call the Scheme function `$scheme_init` to complete the initialization on the Scheme side (using `boot_call`)
 
@@ -79,4 +79,20 @@ S_segment_init();
 * Call `find_boot` recursively if the bootfile depends on another bootfile
 * Fill in the values of the `boot_desc` struct with file handle and path of the bootfile for current `boot_count`
 * Increments `boot_count`
- 
+
+### `load`
+
+* All objects in the bootfile are loaded using `S_boot_read`
+* If this is the base bootfile, try to load `error_invoke_code_object`, `invoke_code_object` and `base_rtd`
+* Skip `LOADSKIP`+1 items (`LOADSKIP` is defined as 0)
+* Then load each object from the bootfile in a loop:
+  * if the object is a procedure, call it (`S_initframe` then `boot_call`)
+  * it it's a vector, look at every element and
+    * if the element is a procedure, call it and use the result to initialize something in the vector
+```
+    S_initframe(tc, 0);
+    INITVECTIT(x, j) = boot_call(tc, y, 0);
+```
+    * if the element is a pair, call `handle_visit_revisit`
+  * if the next object is a pair, call `handle_visit_revisit`
+* `loadecho` controls if the objects are printed during the load process
