@@ -87,6 +87,7 @@ S_segment_init();
 * Skip `LOADSKIP`+1 items (`LOADSKIP` is defined as 0)
 * Then load each object from the bootfile in a loop:
   * if the object is a procedure, call it (`S_initframe` then `boot_call`)
+  * if the next object is a pair, call `handle_visit_revisit`
   * it it's a vector, look at every element and
     * if the element is a pair, call `handle_visit_revisit`
     * if the element is a procedure, call it and use the result to initialize something in the vector
@@ -95,5 +96,4 @@ S_segment_init();
     INITVECTIT(x, j) = boot_call(tc, y, 0);
 ```
     
-  * if the next object is a pair, call `handle_visit_revisit`
 * `loadecho` controls if the objects are printed during the load process
