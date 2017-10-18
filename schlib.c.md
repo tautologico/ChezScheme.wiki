@@ -18,6 +18,23 @@ Calls `S_intern` passing the string to intern.
 * Change `DISABLECOUNT` before and after the main call
 * Call Scheme function `$c-stlv!` passing the symbol and new value
 
+### `Sinitframe`
+
+Obtain the thread context `tc` and call `S_initframe`
+
+### `S_initframe`
+
+```
+void S_initframe(tc, n) ptr tc; iptr n; {
+  /* check for and handle stack overflow */
+    if ((ptr *)SFP(tc) + n + 2 > (ptr *)ESP(tc))
+        S_overflow(tc, (n+2)*sizeof(ptr));
+
+  /* intermediate frame contains old RA + cchain */;
+    SFP(tc) = (ptr)((ptr *)SFP(tc) + 2);
+}
+```
+
 ### `Sput_arg`
 
 Obtain the thread context `tc` and call `S_put_arg`
@@ -26,6 +43,26 @@ Obtain the thread context `tc` and call `S_put_arg`
 
 If the argument fits in a register, store it as `REGARG` in the `tc`,
 otherwise put it in the `FRAME`.
+
+These definitions in [[types.h]]:
+
+```
+#define REGARG(tc,i) ARGREG(tc,(i)-1)
+#define FRAME(tc,i) (((ptr *)SFP(tc))[i])
+```
+
+While `ARGREG` is defined in the platform-specific file [[equates.h]]:
+
+```
+#define ARGREG(x,i) (((void* *)((uptr)(x)+0))[i])
+```
+
+Where `x` is a thread context.
+
+A `FRAME` argument seems to be stored in the stack, according to the
+pointer `SFP` stored in the thread context. The "register" arguments
+are stored in the thread context itself, but maybe they are copied to
+registers later?
 
 ### `Scall`
 

@@ -42,7 +42,7 @@ Does many simple consistency checks, like verifying that the sizes of `ptr`,
 * If first booting (`S_boot_time`), clear `S_G.protect_next`
 * Initialize subsystems:
 ```
-S_segment_init();
+    S_segment_init();
     S_alloc_init();
     S_thread_init();
     S_intern_init();
@@ -112,4 +112,48 @@ S_segment_init();
 
 ### `check_ap`
 
-Checks the alignment of the AP.
+Check the alignment of the AP.
+
+### `Sscheme_script`
+
+Call `run_script` passing parameter `programp` as 0.
+
+### `Sscheme_program`
+
+Call `run_script` passing parameter `programp` as 1.
+
+### `run_script`
+
+* Get the thread context `tc`
+* Ensure the current state is `RUNNING`
+* Build a (Scheme) list with the command line arguments, `arglist`
+* Get the value of Scheme symbol `$script` and ensure it's a procedure
+* Init a call frame (`S_initframe`), configure 3 arguments with `S_put_arg`:
+  * the variable `programp`
+  * the name of the script file (as a string)
+  * the `arglist`
+* then call `$script` using `boot_call`
+* if the call returned an integer value, return this value
+* otherwise, if the call returned `Svoid`, return 0, else 1
+
+### `Sscheme_start`
+
+* Get the thread context `tc`
+* Ensure the current state is `RUNNING`
+* Build a (Scheme) list with the command line arguments, `arglist`
+* Get the value of Scheme symbol `$scheme` and ensure it's a procedure
+* Init a call frame (`S_initframe`), configure 1 argument with `S_put_arg`:
+  * the `arglist`
+* then call `$scheme` using `boot_call`
+* if the call returned an integer value, return this value
+* otherwise, if the call returned `Svoid`, return 0, else 1
+
+`$scheme` is probably the REPL on the Scheme side.
+
+### `Sscheme_deinit`
+
+* Get the thread context `tc`
+* Ensure the state is `RUNNING`
+* Get the value of Scheme symbol `$close-files`
+* Call `$close-files` via `boot_call` (with `S_initframe`)
+* Change state to `DEINITIALIZED`

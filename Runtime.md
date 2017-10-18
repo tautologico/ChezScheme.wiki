@@ -16,10 +16,10 @@
 * number.c - Integers, bignums, floating point
 * ppc32.c
 * ppc32le.c
-* prim5.c - RNG, file ops (chdir, mkdir, paths, fds, etc), sleep, processes
-* prim.c - Primitive operations
+* [[prim5.c]] - RNG, file ops (chdir, mkdir, paths, fds, etc), sleep, processes
+* [[prim.c]] - Primitive operations
 * print.c - Object printing
-* [[scheme.h]] - Defines data representation constants and macros/functions. Platform dependent. 
+* [[scheme.h]] - Defines data representation constants and macros/functions. Platform dependent.
 * [[scheme.c]] - Scheme system, boot files
 * schlib.c - Scheme system API functions? (make_string, make_vector, calling into scheme, etc)
 * schsig.c - Continuations (single & multishot), errors & exits, interrupts, other signals
