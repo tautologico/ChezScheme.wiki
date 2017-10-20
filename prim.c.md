@@ -1,4 +1,3 @@
-
 ### `install_library_entry`
 
 Parameters:
@@ -12,7 +11,7 @@ Parameters:
 * if `n` is the number of the "nonprocedure code", store `x`
   in `S_G.nonprocedure_code` and call `S_retrofit_nonprocedure_code`
 
-`S_G.library_entry_vector` is a Scheme vector. 
+`S_G.library_entry_vector` is a Scheme vector.
 
 ### `S_lookup_library_entry`
 
@@ -50,10 +49,31 @@ a bunch of entries including the following:
 * `s_get_thread_context` as `CENTRY_get_thread_context`
 * `S_return` as `CENTRY_Sreturn`
 * `scheme_install_library_entry` as `CENTRY_install_library_entry`
+* `s_instantiate_code_object` as `CENTRY_instantiate_code_object`
 * `S_call_` helpers as `CENTRY_Scall_`
 * At the end, check that all entries are initialized
 
 ### `S_prim_init`
 
 * Create the library entry vector and C entry vector
-* Call `Sforeign_symbol` (from [[foreign.c]]) for a bunch of symbols
+* Call `Sforeign_symbol` (from [[foreign.c]]) to install a bunch of
+  entries in the `S_G.foreign_static` table, linking to C functions,
+  including:
+    * `(cs)pathname` for `S_pathname`
+    * `(cs)bytes_allocated` for `S_compute_bytes_allocated`
+    * `(cs)do_gc` for `S_do_gc`
+    * `(cs)lock_object` for `Slock_object`
+* What is the difference between "foreign" primitives and the
+  primitives installed in `create_c_entry_vector`?
+
+### `s_instantiate_code_object`
+
+* Get the thread context `tc`
+* Get `old`, `cookie` and `proc` from Scheme arguments 1, 2 and 3 respectively
+* Create code object `new` (calling `S_code` from [[alloc.c]])
+* do some relocation stuff
+* store the new code object in AC0
+
+### `s_link_code_object`
+
+* more relocation stuff
