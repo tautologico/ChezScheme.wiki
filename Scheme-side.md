@@ -1,12 +1,12 @@
 * [[4.ss]]
-* [[5_1.ss]]
-* [[5_2.ss]]
+* [[5_1.ss]] - equality and type predicates
+* [[5_2.ss]] - List and pair functions
 * 5_3.ss
 * 5_4.ss
 * 5_6.ss
 * 5_7.ss
 * 6.ss
-* 7.ss
+* [[7.ss]] - System operations
 * arm32.ss
 * back.ss
 * base-lang.ss
