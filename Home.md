@@ -1,4 +1,5 @@
 Welcome to the ChezScheme wiki!
 
 * [[Workflow]]
-* [[Runtime]]
+* [[Runtime]] (C side)
+* [[Scheme-side]]
